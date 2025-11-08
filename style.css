@@ -1,0 +1,175 @@
+/* --- Google Fonts: Montserrat --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap');
+
+/* --- CSS Variables for easy theme customization --- */
+:root {
+    --bg-color: #0f172a;
+    --primary-text-color: #f1f5f9;
+    --secondary-text-color: #94a3b8;
+    --accent-color: #38bdf8;
+    --accent-hover-color: #0ea5e9;
+    --planet-shadow-color: rgba(56, 189, 248, 0.3);
+}
+
+/* --- Global Styles & Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--primary-text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Prevents scrollbars from animation */
+    text-align: center;
+    padding: 20px;
+}
+
+/* --- Main Error Container --- */
+.error-container {
+    max-width: 600px;
+    width: 100%;
+}
+
+/* --- Visual Section with "404" --- */
+.error-visual {
+    margin-bottom: 40px;
+    animation: float 6s ease-in-out infinite;
+}
+
+.error-code {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12rem; /* Responsive font size */
+    font-weight: 900;
+    text-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* --- The "0" Styled as a Planet --- */
+.planet {
+    width: 1em; /* Scales with the font size */
+    height: 1em;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7dd3fc, #0c4a6e);
+    box-shadow: 
+        0 0 50px var(--planet-shadow-color),
+        inset -20px -20px 40px rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: 0 0.1em;
+    animation: rotate 20s linear infinite; /* Slow rotation */
+}
+
+/* Planet's Rings */
+.planet::before,
+.planet::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 4px solid rgba(125, 211, 252, 0.5);
+    box-sizing: border-box;
+}
+.planet::before {
+    width: 140%;
+    height: 140%;
+    transform: rotate(45deg);
+}
+.planet::after {
+    width: 160%;
+    height: 160%;
+    transform: rotate(-30deg);
+    border-width: 2px;
+    opacity: 0.7;
+}
+
+
+/* --- Content Section: Title, Message, Button --- */
+.error-content {
+    animation: fadeIn 1.5s ease-out forwards;
+    opacity: 0;
+}
+
+.error-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--primary-text-color);
+}
+
+.error-message {
+    font-size: 1rem;
+    color: var(--secondary-text-color);
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* --- Homepage Button --- */
+.btn-home {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(56, 189, 248, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-home:hover {
+    background-color: var(--accent-hover-color);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.3);
+}
+
+/* --- Keyframe Animations --- */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 600px) {
+    .error-code {
+        font-size: 8rem;
+    }
+    .error-title {
+        font-size: 2rem;
+    }
+    .error-message {
+        font-size: 0.9rem;
+    }
+}
